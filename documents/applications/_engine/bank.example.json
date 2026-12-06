@@ -1,0 +1,35 @@
+{
+ "_comment": "Copy to bank.json and fill with YOUR facts only. Every bullet must be true and, if it has a number, the number must appear in extra_numbers or the bullet. Specs reference bullets by ID.",
+ "contact": {
+  "first": "Your",
+  "last": "Name",
+  "address": "City, State",
+  "phone": "(000) 000-0000",
+  "email": "you@example.com",
+  "linkedin": "linkedin.com/in/yourname",
+  "github": "github.com/yourname"
+ },
+ "education": [
+  {
+   "dates": "Aug 2024 - May 2026",
+   "degree": "M.S. in Your Field",
+   "school": "Your University",
+   "loc": "City, State"
+  }
+ ],
+ "extra_numbers": [],
+ "bullets": {
+  "EXP_1": {
+   "text": "Cut test runtime 40% by automating regression checks in CI (replace with your real result).",
+   "source": "where this fact comes from, e.g. your CV or profile"
+  },
+  "EXP_2": {
+   "text": "Built X using Y for Z users (replace).",
+   "source": "where this fact comes from, e.g. your CV or profile"
+  },
+  "PROJ_1": {
+   "text": "Built a project that does A, measured B (replace).",
+   "source": "where this fact comes from, e.g. your CV or profile"
+  }
+ }
+}

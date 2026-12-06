@@ -1,0 +1,125 @@
+{
+ "_comment": "Generic starter rules. Add your own required contact line (required_regex) and lessons via /compare. Each rule needs a bad and a good example.",
+ "limits": {
+  "letter_words": [
+   230,
+   270
+  ],
+  "pages": {
+   "cv": 1,
+   "letter": 1
+  }
+ },
+ "rules": [
+  {
+   "id": "R-ICON",
+   "lesson": "L1",
+   "scope": "cv",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "MOBILE-[A-Z]+|ANDROID-ALT|\\bENVELOPE\\b",
+   "message": "Icon alt text leaked into the contact line; use a plain-text contact line in \\extrainfo.",
+   "bad_example": "MOBILE-ANDROID-ALT (000) 000-0000",
+   "good_example": "(000) 000-0000"
+  },
+  {
+   "id": "R-EMOJI",
+   "lesson": "L2",
+   "scope": "both",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "[\\U0001F300-\\U0001FAFF]",
+   "message": "Emoji in the text layer; bullets must be a plain \\textbullet.",
+   "bad_example": "🟤 bullet",
+   "good_example": "• bullet"
+  },
+  {
+   "id": "R-REPLACEMENT",
+   "lesson": "L6",
+   "scope": "both",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "\\ufffd",
+   "message": "Replacement character in the text layer; a glyph has no Unicode mapping.",
+   "bad_example": "� bullet",
+   "good_example": "bullet"
+  },
+  {
+   "id": "R-CID",
+   "lesson": "L6",
+   "scope": "both",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "\\(cid:\\d+\\)",
+   "message": "(cid:N) marker in the text layer; a font lacks a Unicode map.",
+   "bad_example": "(cid:127) item",
+   "good_example": "item"
+  },
+  {
+   "id": "R-FOOTER",
+   "lesson": "L3",
+   "scope": "cv",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "(?m)^\\s*(?:Page\\s+)?\\d+\\s*/\\s*\\d+\\s*$",
+   "message": "Page counter in the CV; use \\pagestyle{empty} and rebuild with clean aux files.",
+   "bad_example": "Education\n1/2",
+   "good_example": "Expected Dec 2026"
+  },
+  {
+   "id": "R-ENDASH-DATE",
+   "lesson": "RULE:05-cv-templates.md",
+   "scope": "cv",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "\\d\\s*[\\u2013\\u2014]\\s*(?:\\d|Present)|[A-Za-z]{3,9}\\s+\\d{4}\\s*[\\u2013\\u2014]",
+   "message": "En or em dash in a date range; ATS imports drop it. Use a single ASCII hyphen.",
+   "bad_example": "Mar 2022 – Dec 2024",
+   "good_example": "Mar 2022 - Dec 2024"
+  },
+  {
+   "id": "R-EMDASH",
+   "lesson": "RULE:03-writing-style.md",
+   "scope": "both",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "\\u2014",
+   "message": "Em dash in generated text; use a comma, period or parentheses.",
+   "bad_example": "SDET — builder",
+   "good_example": "SDET, builder"
+  },
+  {
+   "id": "R-VISA",
+   "lesson": "RULE:CLAUDE.md",
+   "scope": "both",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "\\b(?i:visa|sponsor\\w*|work authori[sz]ation|green card)\\b|\\b(?:F-1|OPT|CPT|H-?1B)\\b",
+   "message": "Visa or work-authorization wording in a document; never include it unless the user asks for that application.",
+   "bad_example": "Needs visa sponsorship",
+   "good_example": "SDET with 2.5 years at Deloitte"
+  },
+  {
+   "id": "R-FILLER",
+   "lesson": "L18",
+   "scope": "letter",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "(?i)glad to walk through|look forward to hearing|thank you for your consideration",
+   "message": "Filler closer; point to GitHub or a specific repo instead.",
+   "bad_example": "I look forward to hearing from you.",
+   "good_example": "My resume is attached."
+  },
+  {
+   "id": "R-VOCAB",
+   "lesson": "RULE:03-writing-style.md",
+   "scope": "both",
+   "type": "forbidden_regex",
+   "severity": "error",
+   "pattern": "(?i)\\b(?:pivotal|foster\\w*|crucial|delve|align(?:ed)?|tapestry|vibrant|groundbreaking|showcasing|highlighting|leveraged|utilized|testament|underscores?|landscape|intricate)\\b",
+   "message": "Banned AI vocabulary.",
+   "bad_example": "A crucial step",
+   "good_example": "A required step"
+  }
+ ]
+}
