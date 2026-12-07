@@ -5,7 +5,7 @@ Per company folder: First_Last_<Company>_CV.pdf, ..._Cover_Letter.pdf, Outreach_
 In the date folder: APPLY_LIST.md (links, contacts), the Outlook compose links, contacts.csv.
 Working files keep their names; this only copies.
 """
-import csv, datetime, os, re, shutil, sys
+import csv, datetime, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -14,6 +14,9 @@ out = os.path.join("documents", "exports", day)
 rows = [r for r in csv.DictReader(open("job_search_tracker.csv", encoding="utf-8")) if r["date"] == day and r["cv_file"]]
 contacts = [r for r in csv.DictReader(open("job_search_outreach.csv", encoding="utf-8")) if r["date_added"] == day] if os.path.exists("job_search_outreach.csv") else []
 os.makedirs(out, exist_ok=True)
+bank = os.path.join("documents", "applications", "_engine", "bank.json")
+contact = json.load(open(bank, encoding="utf-8"))["contact"] if os.path.exists(bank) else {"first": "My", "last": "Application"}
+who = re.sub(r"[^A-Za-z0-9]+", "_", f"{contact['first']} {contact['last']}").strip("_")
 
 order = []
 old = os.path.join(out, "APPLY_LIST.md")
@@ -27,8 +30,8 @@ for i, r in enumerate(rows, 1):
     key = re.sub(r"^cv/main_|\.tex$", "", r["cv_file"])
     co = re.sub(r"[^A-Za-z0-9]+", "_", r["company"]).strip("_")
     d = os.path.join(out, co); os.makedirs(d, exist_ok=True)
-    for src, name in ((r["cv_file"].replace(".tex", ".pdf"), f"First_Last_{co}_CV.pdf"),
-                      (r["cover_letter_file"].replace(".tex", ".pdf"), f"First_Last_{co}_Cover_Letter.pdf"),
+    for src, name in ((r["cv_file"].replace(".tex", ".pdf"), f"{who}_{co}_CV.pdf"),
+                      (r["cover_letter_file"].replace(".tex", ".pdf"), f"{who}_{co}_Cover_Letter.pdf"),
                       (os.path.join("documents", "applications", key, "outreach.md"), "Outreach_Drafts.md")):
         if os.path.exists(src):
             try:

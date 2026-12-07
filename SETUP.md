@@ -196,7 +196,9 @@ Or manually: fork on GitHub, then clone your fork.
 > identically either way.
 
 ## 3. Add job portals and install their CLI dependencies
-AI Job Search ships no job-board CLIs. Portal skills live in [community-portals](https://github.com/ai-job-search-dev/community-portals), one folder per board under `portals/<country>/` (LinkedIn and multi-market boards under `portals/global/`). For each board you want, ask your agent, swapping in its folder:
+This copy includes two search tools, `linkedin-search` and `freehire-search`, under `.agents/skills/`, plus the employer board scanner `tools/board_scan.py`. The LinkedIn tool reads LinkedIn's public pages: keep the volume low, since it is for personal use and subject to LinkedIn's terms.
+
+More portal skills live in [community-portals](https://github.com/ai-job-search-dev/community-portals), one folder per board under `portals/<country>/`. For each extra board you want, ask your agent, swapping in its folder:
 
 > Copy https://github.com/ai-job-search-dev/community-portals/tree/main/portals/dk/jobindex-search into `.agents/skills/` and show me its code and what it does. Once I confirm, run `python3 tools/install_portal_clis.py` (Windows: `python tools\install_portal_clis.py`).
 

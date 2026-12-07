@@ -129,7 +129,11 @@ documents/applications/*
 !documents/applications/_engine/
 documents/applications/_engine/*
 !documents/applications/_engine/bank.example.json
+!documents/applications/_engine/answers.example.json
 answers.json
 secrets.json
 job_search_tracker.csv
 job_search_outreach.csv
+
+# Board scan output (reflects your own tracker and settings)
+job_scraper/board_scan.*
